@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Handle “Where Is My Order?” Emails in Shopify | Ordio</title>
+  <meta name="description" content="Handle Shopify WISMO emails with a package-by-package reply template, a delivered-but-not-received handoff checklist, and Ordio demo examples for support teams.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://adcs91.github.io/ordio/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to handle ‘Where is my order?’ emails in Shopify">
+  <meta property="og:description" content="Two worked examples for Shopify support teams. Draft verified tracking updates and hand delivery disputes to an agent.">
+  <meta property="og:url" content="https://adcs91.github.io/ordio/">
+  <meta property="og:image" content="https://adcs91.github.io/ordio/assets/tracking.webp">
+  <meta property="og:image:alt" content="Ordio demo showing a draft for an order in transit">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to handle ‘Where is my order?’ emails in Shopify",
+    "url": "https://adcs91.github.io/ordio/",
+    "mainEntityOfPage": "https://adcs91.github.io/ordio/",
+    "description": "Worked examples of a customer-facing shipment update and a human handoff in Ordio's Shopify order-status demo.",
+    "inLanguage": "en",
+    "author": {"@type": "Organization", "name": "Ordio", "sameAs": "https://x.com/ordiohq"},
+    "image": "https://adcs91.github.io/ordio/assets/tracking.webp"
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172723;
+      --subtle: #485951;
+      --green: #195747;
+      --green-deep: #123f34;
+      --cream: #f8f7f1;
+      --paper: #fffef9;
+      --line: #d7ddd4;
+      --mint: #e8f1e8;
+      --amber: #f5ead7;
+      --body: system-ui, sans-serif;
+      --display: Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-block-start: 1rem; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font: 1rem/1.65 var(--body); }
+    a { color: var(--green-deep); text-underline-offset: .2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #9b5724; outline-offset: 5px; }
+    a:hover { text-decoration-thickness: 2px; }
+    h1, h2, h3, p, figure, blockquote { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.65rem, 5.4vw, 5.3rem); letter-spacing: -.06em; }
+    h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.045em; }
+    h3 { font-size: 1.58rem; letter-spacing: -.024em; }
+    p { text-wrap: pretty; }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    .wrap { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; }
+    .skip { position: absolute; inset-block-start: .5rem; inset-inline-start: 1rem; transform: translateY(-200%); padding: .5rem 1rem; background: var(--paper); z-index: 2; }
+    .skip:focus { transform: none; }
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap, .foot .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: .85rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-size: 1.3rem; font-weight: 720; letter-spacing: -.04em; }
+    .mark { display: grid; place-items: center; inline-size: 1.65rem; aspect-ratio: 1; border: 1px solid var(--green); border-radius: 50%; }
+    .mark::before { content: ''; inline-size: .75rem; aspect-ratio: 1; border-radius: 50% 50% 50% 15%; background: var(--green); rotate: -25deg; }
+    nav { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; align-items: baseline; }
+    nav a { display: inline-block; padding-block: .5rem; font-size: .9rem; }
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(1.6rem, 4vw, 4rem); padding-block: clamp(3rem, 8vw, 6.25rem); }
+    .kicker { margin-block-end: 1rem; color: var(--green-deep); font-size: .76rem; font-weight: 730; letter-spacing: .12em; text-transform: uppercase; }
+    .hero em { color: var(--green); font-weight: inherit; }
+    .lede { max-inline-size: 53ch; margin-block-start: 1.35rem; color: var(--subtle); font-size: clamp(1rem, 1.7vw, 1.2rem); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-block-start: 1.7rem; }
+    .button { display: inline-flex; align-items: center; gap: .6rem; min-block-size: 2.85rem; padding: .55rem 1.15rem; border: 1px solid var(--green); border-radius: .45rem; background: var(--green); color: white; font-size: .95rem; font-weight: 650; text-decoration: none; }
+    .button:hover { background: var(--green-deep); }
+    .preview { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 16px 45px #1f3d2c0d; overflow: hidden; }
+    .preview img { inline-size: 100%; }
+    .preview figcaption { padding: .7rem 1rem; border-top: 1px solid var(--line); color: var(--subtle); font-size: .83rem; }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(2.4rem, 6vw, 4.5rem); }
+    .section-lede { max-inline-size: 68ch; margin-block: .8rem 1.5rem; color: var(--subtle); }
+    .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .case { display: flex; flex-direction: column; gap: .9rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); padding: clamp(1.1rem, 3vw, 1.65rem); }
+    .outcome { align-self: start; border-radius: .3rem; padding: .16rem .55rem; background: var(--mint); color: #174534; font-size: .78rem; font-weight: 700; }
+    .outcome.handoff { background: var(--amber); color: #633a17; }
+    .message { color: var(--subtle); }
+    .message p { font-style: italic; }
+    .message figcaption { font-size: .82rem; font-weight: 650; }
+    .result { margin-block-start: auto; padding: .9rem 1rem; border-inline-start: .2rem solid var(--green); background: var(--mint); border-radius: .2rem .45rem .45rem .2rem; font-size: .93rem; }
+    .result p + p { margin-block-start: .55rem; }
+    .result.handoff { border-color: #8a582b; background: var(--amber); }
+    .full-shot { align-self: start; font-size: .85rem; }
+    .workflow { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1.25rem 2.5rem; }
+    .workflow ol { margin: 0; padding-inline-start: 1.4rem; }
+    .workflow li + li { margin-block-start: .55rem; }
+    .source { margin-block-start: .8rem; font-size: .88rem; color: var(--subtle); }
+    .faq { max-inline-size: 54rem; }
+    .faq h2 { margin-block-end: 1rem; }
+    details { padding-block: .85rem; border-bottom: 1px solid var(--line); }
+    details summary { cursor: pointer; font-weight: 650; }
+    details p { max-inline-size: 68ch; margin-block-start: .65rem; color: var(--subtle); }
+    .pilot { margin-block-end: 3rem; padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid #c7d8ca; border-radius: 1rem; background: var(--mint); }
+    .pilot p { max-inline-size: 65ch; margin-block: .85rem 1.25rem; color: var(--subtle); }
+    .foot { border-top: 1px solid var(--line); color: var(--subtle); font-size: .89rem; }
+    @media (max-width: 52rem) { .hero { grid-template-columns: 1fr; } .hero .preview { max-inline-size: 35rem; } }
+    @media (max-width: 42rem) { .cases, .workflow { grid-template-columns: 1fr; } }
+    @media (max-width: 27rem) { .wrap { inline-size: calc(100% - 1.5rem); } .top .wrap { align-items: flex-start; } nav { gap: 0 .75rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Ordio</a>
+      <nav aria-label="On this page"><a href="#examples">Examples</a><a href="#workflow">Workflow</a><a href="#pilot">Free pilot</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article>
+      <header class="hero">
+        <div>
+          <p class="kicker">For Shopify support teams</p>
+          <h1>How to handle <em>“Where is my order?”</em> emails in Shopify</h1>
+          <p class="lede">For Shopify support teams, “Where is my order?” (WISMO) emails usually need a tracking update or an investigation. Verify the order and check each package before drafting an English reply. If tracking says delivered but the buyer reports it missing, send the case to an agent to investigate.</p>
+          <div class="actions"><a class="button" href="#examples">See the examples <span aria-hidden="true">↓</span></a><a href="#pilot">Request a free pilot</a></div>
+        </div>
+        <figure class="preview">
+          <img src="assets/tracking.webp" width="1088" height="438" fetchpriority="high" alt="Ordio workbench showing a buyer's tracking email and an English draft confirming the shipment is in transit">
+          <figcaption>Ordio workbench · Simulated order and tracking data</figcaption>
+        </figure>
+      </header>
+      <section class="section" id="examples" aria-labelledby="examples-heading">
+        <h2 id="examples-heading">Two emails, two outcomes</h2>
+        <p class="section-lede">These examples use simulated Shopify orders. For routine tracking, Ordio drafts a reply the agent can review. When a delivery dispute needs a decision, it writes an internal handoff note.</p>
+        <div class="cases">
+          <section class="case" id="split-shipment-reply" aria-labelledby="split-heading">
+            <p class="outcome">Customer reply draft</p>
+            <h3 id="split-heading">Only one of two packages arrived</h3>
+            <p>When one box has arrived, report each confirmed package status and include its own tracking link if available. Use the carrier’s recorded status to describe the second box.</p>
+            <figure class="message"><blockquote><p>Could you check the tracking on my order? I only got one box.</p></blockquote><figcaption>Sample customer email</figcaption></figure>
+            <blockquote class="result"><p>Hi, here is the available shipping update for order #1002:</p><p>Package 1: The tracking record shows the shipment as delivered.<br>Package 2: The shipment is out for delivery.</p></blockquote>
+            <p class="source">Demo excerpt. Each package also gets its own verified tracking link when one is available.</p>
+          </section>
+          <section class="case" id="delivered-but-missing" aria-labelledby="dispute-heading">
+            <p class="outcome handoff">Internal handoff</p>
+            <h3 id="dispute-heading">Marked delivered, buyer reports it missing</h3>
+            <p>Flag the mismatch for an agent. In the existing helpdesk, check the package’s delivery scan and any proof of delivery the carrier provides, then apply the store’s policy before promising a resolution.</p>
+            <figure class="message"><blockquote><p>Tracking shows delivered but I never received the parcel.</p></blockquote><figcaption>Sample customer email</figcaption></figure>
+            <blockquote class="result handoff"><p>Customer request needs a human decision. Review it in the helpdesk before replying. Do not promise a refund, replacement, cancellation, or address change.</p></blockquote>
+            <a class="full-shot" href="assets/handoff.webp">Open the handoff screenshot</a>
+          </section>
+        </div>
+      </section>
+      <section class="section workflow" id="workflow" aria-labelledby="workflow-heading">
+        <h2 id="workflow-heading">From inbox to reviewed reply</h2>
+        <div>
+          <ol>
+            <li>Paste the buyer’s email and enter the order number and buyer email verified in the helpdesk.</li>
+            <li>Check available fulfillment and tracking records by package. If the order cannot be verified, hand it to an agent without revealing order details.</li>
+            <li>Review the draft and send it from the existing helpdesk. Keep delivery disputes, refunds, and address changes with the support team.</li>
+          </ol>
+          <p class="source">Shopify also gives buyers self-service tracking via the order status page, shipping emails, and the Shop app. <a href="https://help.shopify.com/en/manual/fulfillment/setup/order-status-page/order-tracking">Shopify’s order-tracking guide</a> · <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment">Shopify’s fulfillment and tracking guide</a></p>
+        </div>
+      </section>
+      <section class="section faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions from store teams</h2>
+        <details><summary>What is the difference between label created and in transit?</summary><p>A created label means tracking information exists. Treat it as in transit when the available tracking record shows the carrier has the package. If the status is unclear or stale, route the case for an agent to check.</p></details>
+        <details><summary>Does Ordio send an email or change an order?</summary><p>Agents review and send replies from their existing helpdesk. The Shopify connection reads order information. Refunds, replacements, and order changes are handled by the store team.</p></details>
+        <details><summary>What does the free Shopify pilot cover?</summary><p>Start with one store, one support inbox, and English order-status requests. We first review the demo with your team, then verify the connection with a store-approved test setup.</p></details>
+      </section>
+    </article>
+    <aside class="pilot" id="pilot" aria-labelledby="pilot-heading">
+      <h2 id="pilot-heading">Try it with one Shopify store</h2>
+      <p>Contact Ordio with your store URL and the tracking questions your team handles most. Share how you found this page so we can track which channels reach store teams.</p>
+      <a class="button" href="https://x.com/ordiohq">Request a free pilot on X <span aria-hidden="true">↗</span></a>
+    </aside>
+  </main>
+  <footer class="foot"><div class="wrap"><span>Ordio · Shopify order-status support</span><a href="https://adcs91.github.io/zhixu-flowwise-intro/">Back to the company site</a></div></footer>
+</body>
+</html>
