@@ -3,28 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to Handle “Where Is My Order?” Emails in Shopify | Ordio</title>
-  <meta name="description" content="Ordio is a read-only Shopify order-status email drafting tool for one support inbox. See sample split-shipment replies, delivery handoffs, and order-verification rules.">
+  <title>Ordio — Read-only Shopify WISMO reply drafts for an existing shared inbox</title>
+  <meta name="description" content="Ordio is a small read-only drafting tool for Shopify stores: paste a where-is-my-order email, read the recorded fulfillment and per-package tracking data, and get an English reply draft for an agent to review. Email mismatch withholds order data; delivered-but-missing cases go to a human.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://adcs91.github.io/ordio/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="How to handle ‘Where is my order?’ emails in Shopify">
-  <meta property="og:description" content="Two worked examples for Shopify support teams. Draft verified tracking updates and hand delivery disputes to an agent.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ordio — read-only Shopify WISMO reply drafts">
+  <meta property="og:description" content="Paste-in drafting for Shopify support teams that keep their existing inbox. Read-only order and per-package tracking, agent-reviewed drafts, human handoff for email mismatch and delivery disputes.">
   <meta property="og:url" content="https://adcs91.github.io/ordio/">
   <meta property="og:image" content="https://adcs91.github.io/ordio/assets/tracking.webp">
-  <meta property="og:image:alt" content="Ordio demo showing a draft for an order in transit">
+  <meta property="og:image:alt" content="Ordio workbench showing a buyer's tracking email and an English draft confirming the shipment is in transit">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "How to handle ‘Where is my order?’ emails in Shopify",
+    "@type": "SoftwareApplication",
+    "name": "Ordio",
+    "alternateName": "Ordio Shopify WISMO drafting demo",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Customer support reply drafting",
+    "operatingSystem": "Web browser",
     "url": "https://adcs91.github.io/ordio/",
-    "mainEntityOfPage": "https://adcs91.github.io/ordio/",
-    "description": "Ordio is a read-only Shopify order-status email drafting tool for one support inbox. This guide shows a split-shipment draft, a delivery dispute handoff, and an order verification failure.",
-    "inLanguage": "en",
-    "author": {"@type": "Organization", "name": "Ordio", "sameAs": "https://x.com/ordiohq"},
-    "image": "https://adcs91.github.io/ordio/assets/tracking.webp"
+    "description": "Read-only Shopify order-status drafting tool for support teams that keep their existing shared inbox. Agents paste a where-is-my-order email and the order details verified in the helpdesk; Ordio reads recorded fulfillment and per-package tracking data and drafts an English reply for the agent to review. If the customer email does not match the order, it withholds order status and tracking links and returns an internal handoff note.",
+    "featureList": [
+      "Read-only Shopify order, fulfillment and tracking lookup",
+      "Works inside an existing shared inbox with manual paste-in and copy-out",
+      "Per-package status reporting for split shipments",
+      "Withholds order data when the customer email does not match the order",
+      "Internal handoff for delivered-but-missing and disputed deliveries",
+      "Human review before any reply is sent"
+    ],
+    "publisher": {"@type": "Organization", "name": "Ordio", "sameAs": "https://x.com/ordiohq"}
   }
   </script>
   <style>
@@ -50,9 +59,9 @@
     a:hover { text-decoration-thickness: 2px; }
     h1, h2, h3, p, figure, blockquote { margin: 0; }
     h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.1; text-wrap: balance; }
-    h1 { font-size: clamp(2.65rem, 5.4vw, 5.3rem); letter-spacing: -.06em; }
-    h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.045em; }
-    h3 { font-size: 1.58rem; letter-spacing: -.024em; }
+    h1 { font-size: clamp(2.35rem, 4.8vw, 4.4rem); letter-spacing: -.05em; }
+    h2 { font-size: clamp(1.85rem, 3.6vw, 2.9rem); letter-spacing: -.04em; }
+    h3 { font-size: 1.5rem; letter-spacing: -.02em; }
     p { text-wrap: pretty; }
     img { display: block; max-inline-size: 100%; block-size: auto; }
     .wrap { inline-size: min(100% - 2rem, 72rem); margin-inline: auto; }
@@ -65,132 +74,184 @@
     .mark::before { content: ''; inline-size: .75rem; aspect-ratio: 1; border-radius: 50% 50% 50% 15%; background: var(--green); rotate: -25deg; }
     nav { display: flex; flex-wrap: wrap; gap: .2rem 1.25rem; align-items: baseline; }
     nav a { display: inline-block; padding-block: .5rem; font-size: .9rem; }
-    .hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(1.6rem, 4vw, 4rem); padding-block: clamp(3rem, 8vw, 6.25rem); }
-    .kicker { margin-block-end: 1rem; color: var(--green-deep); font-size: .76rem; font-weight: 730; letter-spacing: .12em; text-transform: uppercase; }
-    .hero em { color: var(--green); font-weight: inherit; }
-    .lede { max-inline-size: 53ch; margin-block-start: 1.35rem; color: var(--subtle); font-size: clamp(1rem, 1.7vw, 1.2rem); }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-block-start: 1.7rem; }
+    .hero { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(1.6rem, 4vw, 3.5rem); padding-block: clamp(2.6rem, 7vw, 5rem); }
+    .kicker { margin-block-end: .9rem; color: var(--green-deep); font-size: .76rem; font-weight: 730; letter-spacing: .12em; text-transform: uppercase; }
+    .hero em { color: var(--green); font-style: normal; }
+    .lede { max-inline-size: 56ch; margin-block-start: 1.2rem; color: var(--subtle); font-size: clamp(1rem, 1.6vw, 1.15rem); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-block-start: 1.6rem; }
     .button { display: inline-flex; align-items: center; gap: .6rem; min-block-size: 2.85rem; padding: .55rem 1.15rem; border: 1px solid var(--green); border-radius: .45rem; background: var(--green); color: white; font-size: .95rem; font-weight: 650; text-decoration: none; }
     .button:hover { background: var(--green-deep); }
     .preview { border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); box-shadow: 0 16px 45px #1f3d2c0d; overflow: hidden; }
     .preview img { inline-size: 100%; }
     .preview figcaption { padding: .7rem 1rem; border-top: 1px solid var(--line); color: var(--subtle); font-size: .83rem; }
-    .section { border-top: 1px solid var(--line); padding-block: clamp(2.4rem, 6vw, 4.5rem); }
-    .section-lede { max-inline-size: 68ch; margin-block: .8rem 1.5rem; color: var(--subtle); }
-    .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .case { display: flex; flex-direction: column; gap: .9rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); padding: clamp(1.1rem, 3vw, 1.65rem); }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(2.2rem, 5vw, 3.8rem); }
+    .section-lede { max-inline-size: 70ch; margin-block: .8rem 1.4rem; color: var(--subtle); }
+    .spec { inline-size: 100%; border-collapse: collapse; font-size: .95rem; }
+    .spec caption { margin-block-end: .7rem; color: var(--subtle); font-size: .88rem; text-align: start; }
+    .spec th, .spec td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+    .spec thead th { background: var(--mint); font-size: .83rem; letter-spacing: .04em; text-transform: uppercase; }
+    .spec tbody th { inline-size: 30%; font-weight: 650; }
+    .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .case { display: flex; flex-direction: column; gap: .8rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); padding: clamp(1rem, 2.5vw, 1.4rem); }
     .outcome { align-self: start; border-radius: .3rem; padding: .16rem .55rem; background: var(--mint); color: #174534; font-size: .78rem; font-weight: 700; }
     .outcome.handoff { background: var(--amber); color: #633a17; }
-    .message { color: var(--subtle); }
-    .message p { font-style: italic; }
-    .message figcaption { font-size: .82rem; font-weight: 650; }
-    .result { margin-block-start: auto; padding: .9rem 1rem; border-inline-start: .2rem solid var(--green); background: var(--mint); border-radius: .2rem .45rem .45rem .2rem; font-size: .93rem; }
-    .result p + p { margin-block-start: .55rem; }
+    .case dl { margin: 0; font-size: .92rem; }
+    .case dt { margin-block-start: .6rem; color: var(--green-deep); font-size: .76rem; font-weight: 730; letter-spacing: .08em; text-transform: uppercase; }
+    .case dd { margin: .2rem 0 0; color: var(--subtle); }
+    .message blockquote p { font-style: italic; }
+    .result { padding: .85rem .95rem; border-inline-start: .2rem solid var(--green); background: var(--mint); border-radius: .2rem .45rem .45rem .2rem; font-size: .92rem; }
+    .result p + p { margin-block-start: .5rem; }
     .result.handoff { border-color: #8a582b; background: var(--amber); }
-    .full-shot { align-self: start; font-size: .85rem; }
-    .workflow { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1.25rem 2.5rem; }
-    .workflow ol { margin: 0; padding-inline-start: 1.4rem; }
-    .workflow li + li { margin-block-start: .55rem; }
-    .source { margin-block-start: .8rem; font-size: .88rem; color: var(--subtle); }
-    .faq { max-inline-size: 54rem; }
+    .limits { max-inline-size: 70ch; margin-block-start: 1rem; padding-inline-start: 1.3rem; color: var(--subtle); }
+    .limits li + li { margin-block-start: .45rem; }
+    .source { margin-block-start: .9rem; font-size: .88rem; color: var(--subtle); }
+    .faq { max-inline-size: 56rem; }
     .faq h2 { margin-block-end: 1rem; }
     details { padding-block: .85rem; border-bottom: 1px solid var(--line); }
     details summary { cursor: pointer; font-weight: 650; }
-    details p { max-inline-size: 68ch; margin-block-start: .65rem; color: var(--subtle); }
-    .pilot { margin-block-end: 3rem; padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid #c7d8ca; border-radius: 1rem; background: var(--mint); }
+    details p { max-inline-size: 70ch; margin-block-start: .65rem; color: var(--subtle); }
+    .pilot { margin-block-end: 3rem; padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid #c7d8ca; border-radius: 1rem; background: var(--mint); }
     .pilot p { max-inline-size: 65ch; margin-block: .85rem 1.25rem; color: var(--subtle); }
     .foot { border-top: 1px solid var(--line); color: var(--subtle); font-size: .89rem; }
+    @media (max-width: 60rem) { .cases { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 52rem) { .hero { grid-template-columns: 1fr; } .hero .preview { max-inline-size: 35rem; } }
-    @media (max-width: 42rem) { .cases, .workflow { grid-template-columns: 1fr; } }
-    @media (max-width: 27rem) { .wrap { inline-size: calc(100% - 1.5rem); } .top .wrap { align-items: flex-start; } nav { gap: 0 .75rem; } }
-  </style>
+    @media (max-width: 42rem) { .cases { grid-template-columns: 1fr; } .spec tbody th { inline-size: auto; } }
+    @media (max-width: 27rem) { .wrap { inline-size: calc(100% - 1.5rem); } .top .wrap { align-items: flex-start; } nav { gap: 0 .75rem; } }  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap">
       <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Ordio</a>
-      <nav aria-label="On this page"><a href="#examples">Examples</a><a href="#workflow">Workflow</a><a href="#pilot">Free pilot</a></nav>
+      <nav aria-label="On this page"><a href="#requirements">Requirements</a><a href="#examples">Worked examples</a><a href="#limits">Limits</a><a href="#pilot">Free pilot</a></nav>
     </div>
   </header>
   <main id="main" class="wrap">
     <article>
       <header class="hero">
         <div>
-          <p class="kicker">For Shopify support teams</p>
-          <h1>How to handle <em>“Where is my order?”</em> emails in Shopify</h1>
-          <p class="lede"><strong>Ordio is a read-only Shopify order-status email drafting tool for small support teams using one inbox.</strong> It uses verified package status to write an English reply for an agent to review. When tracking says delivered and the buyer reports the package missing, it hands the case to an agent.</p>
-          <div class="actions"><a class="button" href="#examples">See the examples <span aria-hidden="true">↓</span></a><a href="#pilot">Request a free pilot</a></div>
+          <p class="kicker">Shopify support · read-only drafting</p>
+          <h1>Read-only Shopify WISMO reply drafts for <em>the inbox you already use</em></h1>
+          <p class="lede"><strong>Ordio drafts English replies to “where is my order” emails for small Shopify support teams.</strong> An agent pastes the customer message plus the order number and email already verified in the helpdesk. Ordio reads the recorded fulfillment and per-package tracking data, then writes a reply the agent reviews and sends. It never sends, refunds, or edits an order. When the customer’s email does not match the order, it withholds the order status and tracking links and returns a handoff note instead.</p>
+          <div class="actions"><a class="button" href="#examples">See the worked examples <span aria-hidden="true">↓</span></a><a href="#pilot">Request a free pilot</a></div>
         </div>
         <figure class="preview">
           <img src="assets/tracking.webp" width="1088" height="438" fetchpriority="high" alt="Ordio workbench showing a buyer's tracking email and an English draft confirming the shipment is in transit">
-          <figcaption>Ordio workbench · Simulated order and tracking data</figcaption>
+          <figcaption>Ordio workbench · simulated order and tracking data</figcaption>
         </figure>
       </header>
+
+      <section class="section" id="requirements" aria-labelledby="requirements-heading">
+        <h2 id="requirements-heading">Check Ordio against your requirements</h2>
+        <p class="section-lede">Most requests we get read like a short checklist: read-only access, no inbox migration, agent review, per-package tracking, withheld order data on an email mismatch, and a human for delivery disputes. This is how each one is handled, and where you can see it.</p>
+        <table class="spec">
+          <caption>Simulated data in the examples below; a live run needs one store and a store-approved test connection.</caption>
+          <thead><tr><th scope="col">Requirement</th><th scope="col">How Ordio handles it</th><th scope="col">Where it is shown</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read-only Shopify access</th><td>Reads order status, fulfillments and tracking records. It has no path to edit an order, issue a refund, or send mail.</td><td><a href="#limits">Limits and scope</a></td></tr>
+            <tr><th scope="row">No new inbox, no migration</th><td>The draft is copied out of the workbench into the helpdesk you already use. Nothing is forwarded or connected to your mail provider.</td><td><a href="#example-split">Split-shipment example</a></td></tr>
+            <tr><th scope="row">An agent decides, every time</th><td>Output is a draft. There is no auto-send mode to disable because there is no send step.</td><td><a href="#limits">Limits and scope</a></td></tr>
+            <tr><th scope="row">Per-package tracking on split shipments</th><td>When each package has its own recorded status, each is reported separately with its own tracking link. When a single shared status covers several packages, the case is handed off instead of guessed.</td><td><a href="#example-split">Split-shipment example</a></td></tr>
+            <tr><th scope="row">Customer email does not match the order</th><td>The lookup fails closed: the handoff note is returned and the order status, items and tracking links are withheld.</td><td><a href="#example-mismatch">Email-mismatch example</a></td></tr>
+            <tr><th scope="row">Delivered, but the buyer says it never arrived</th><td>An internal handoff for a human decision. The draft does not promise a refund, replacement, cancellation or address change.</td><td><a href="#example-dispute">Delivery-dispute example</a></td></tr>
+            <tr><th scope="row">One store, English replies</th><td>Scope of the current demo and pilot: one store, one support inbox, English order-status requests.</td><td><a href="#pilot">Free pilot</a></td></tr>
+            <tr><th scope="row">Prove it before real customer data</th><td>Run the three simulated cases with your own store rules, then one store-approved test connection.</td><td><a href="#verify">How to verify this page</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
       <section class="section" id="examples" aria-labelledby="examples-heading">
-        <h2 id="examples-heading">Two emails, two outcomes</h2>
-        <p class="section-lede">“Where is my order?” (WISMO) emails typically need a tracking update or a delivery investigation. The examples below use simulated Shopify orders and show Ordio’s actual draft and handoff output.</p>
+        <h2 id="examples-heading">Three worked examples, with inputs and outputs</h2>
+        <p class="section-lede">These are the actual outputs of the demo workbench on simulated Shopify orders. Each case shows the customer message, the fields verified in the helpdesk, and what the agent sees.</p>
         <div class="cases">
-          <section class="case" id="split-shipment-reply" aria-labelledby="split-heading">
+          <section class="case" id="example-split" aria-labelledby="split-heading">
             <p class="outcome">Customer reply draft</p>
             <h3 id="split-heading">Only one of two packages arrived</h3>
-            <p>When one box has arrived, report each confirmed package status and include its own tracking link if available. Use the carrier’s recorded status to describe the second box.</p>
-            <figure class="message"><blockquote><p>Could you check the tracking on my order? I only got one box.</p></blockquote><figcaption>Sample customer email</figcaption></figure>
-            <blockquote class="result"><p>Hi, here is the available shipping update for order #1002:</p><p>Package 1: The tracking record shows the shipment as delivered.<br>Package 2: The shipment is out for delivery.</p></blockquote>
-            <p class="source">Demo excerpt. Each package also gets its own verified tracking link when one is available.</p>
+            <dl>
+              <dt>Input</dt>
+              <dd>Order #1002, buyer email two.boxes@example.test. Message: “Could you check the tracking on my order? I only got one box.”</dd>
+              <dt>Verified in the record</dt>
+              <dd>Two packages. Package 1 shows a delivery scan; package 2 shows out for delivery. Each package has its own tracking link.</dd>
+              <dt>Output</dt>
+              <dd>
+                <blockquote class="result"><p>Hi, here is the available shipping update for order #1002:</p><p>Package 1: the tracking record shows the shipment as delivered.<br>Package 2: the shipment is out for delivery.</p></blockquote>
+              </dd>
+            </dl>
+            <p class="source">Simulated data · each package keeps its own tracking link in the full draft.</p>
           </section>
-          <section class="case" id="delivered-but-missing" aria-labelledby="dispute-heading">
+          <section class="case" id="example-mismatch" aria-labelledby="mismatch-heading">
+            <p class="outcome handoff">Order data withheld</p>
+            <h3 id="mismatch-heading">Buyer email does not match the order</h3>
+            <dl>
+              <dt>Input</dt>
+              <dd>Order #1001, buyer email that does not match the address recorded on the order.</dd>
+              <dt>Verified in the record</dt>
+              <dd>Ownership could not be confirmed, so no order fact is used.</dd>
+              <dt>Output</dt>
+              <dd>
+                <blockquote class="result handoff"><p>Order ownership could not be verified or the order lookup failed. Confirm the order number and buyer email in the helpdesk before sharing any order details.</p></blockquote>
+              </dd>
+            </dl>
+            <p class="source">Simulated data · no order status, item details or tracking link is returned in this case.</p>
+          </section>
+          <section class="case" id="example-dispute" aria-labelledby="dispute-heading">
             <p class="outcome handoff">Internal handoff</p>
             <h3 id="dispute-heading">Marked delivered, buyer reports it missing</h3>
-            <p>Flag the mismatch for an agent. In the existing helpdesk, check the package’s delivery scan and any proof of delivery the carrier provides, then apply the store’s policy before promising a resolution.</p>
-            <figure class="message"><blockquote><p>Tracking shows delivered but I never received the parcel.</p></blockquote><figcaption>Sample customer email</figcaption></figure>
-            <blockquote class="result handoff"><p>Customer request needs a human decision. Review it in the helpdesk before replying. Do not promise a refund, replacement, cancellation, or address change.</p></blockquote>
-            <a class="full-shot" href="assets/handoff.webp">Open the handoff screenshot</a>
+            <dl>
+              <dt>Input</dt>
+              <dd>Message: “Tracking shows delivered but I never received the parcel.”</dd>
+              <dt>Verified in the record</dt>
+              <dd>Delivery scan recorded; no proof of delivery in the available data.</dd>
+              <dt>Output</dt>
+              <dd>
+                <blockquote class="result handoff"><p>Customer request needs a human decision. Review it in the helpdesk before replying. Do not promise a refund, replacement, cancellation or address change.</p></blockquote>
+              </dd>
+            </dl>
+            <p class="source">Simulated data · check the carrier scan and the store policy before replying. <a href="assets/handoff.webp">Open the handoff screenshot</a></p>
           </section>
         </div>
       </section>
-      <section class="section workflow" id="workflow" aria-labelledby="workflow-heading">
-        <h2 id="workflow-heading">From inbox to reviewed reply</h2>
-        <div>
-          <ol>
-            <li>Paste the buyer’s email and enter the order number and buyer email verified in the helpdesk.</li>
-            <li>Check available fulfillment and tracking records by package. If the order cannot be verified, hand it to an agent without revealing order details.</li>
-            <li>Review the draft and send it from the existing helpdesk. Keep delivery disputes, refunds, and address changes with the support team.</li>
-          </ol>
-          <p class="source">Shopify also gives buyers self-service tracking via the order status page, shipping emails, and the Shop app. <a href="https://help.shopify.com/en/manual/fulfillment/setup/order-status-page/order-tracking">Shopify’s order-tracking guide</a> · <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment">Shopify’s fulfillment and tracking guide</a></p>
-        </div>
+
+      <section class="section" id="limits" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">Limits and scope</h2>
+        <p class="section-lede">A drafting tool is only useful if its boundaries are stated the same way twice. These are ours.</p>
+        <ul class="limits">
+          <li><strong>No sending.</strong> Ordio produces text for an agent to review and paste. It does not connect to Gmail, Outlook, or a helpdesk API, and cannot email a customer.</li>
+          <li><strong>No writes.</strong> The Shopify connection is read-only. Refunds, replacements, cancellations and address changes stay with the store team.</li>
+          <li><strong>No guessing one status for several packages.</strong> If the record carries a single shared status where per-package status is needed, the case is handed off rather than restated as fact.</li>
+          <li><strong>No carrier investigation.</strong> Ordio reports what the record says. Claims opened with a carrier, and any promise to the buyer, remain human work.</li>
+          <li><strong>Not in the Shopify App Store yet.</strong> There is no install button and no listing. The pilot runs on simulated data first, then one store-approved test connection.</li>
+          <li><strong>Simulated data on this page.</strong> Every example is a synthetic order created for the demo, not a customer of any store.</li>
+        </ul>
       </section>
-      <section class="section workflow" id="order-verification" aria-labelledby="verification-heading">
-        <h2 id="verification-heading">When the buyer email does not match</h2>
-        <div>
-          <p>In this simulated order check, the agent enters an existing order number with a different buyer email. Ordio returns an internal handoff. It withholds the order status and tracking links.</p>
-          <figure class="source">
-            <figcaption>Handoff shown to the agent</figcaption>
-            <blockquote class="result handoff"><p>Order ownership could not be verified or the order lookup failed. Confirm the order number and buyer email in the helpdesk before sharing any order details.</p></blockquote>
-          </figure>
-        </div>
+
+      <section class="section" id="verify" aria-labelledby="verify-heading">
+        <h2 id="verify-heading">How to verify this page</h2>
+        <p class="section-lede">The claims above are checkable without trusting the screenshots.</p>
+        <ol class="limits">
+          <li>Compare each row of the requirements table with the corresponding example and with the limits list: the same rule should appear in all three.</li>
+          <li>Ask for a walkthrough and supply your own test cases — a split shipment, a wrong-email order, and a delivered-but-missing claim. The demo is rerun live on simulated orders during the call.</li>
+          <li>Only then connect one store, read-only, with the store’s approval, and compare a handful of real past inquiries against the drafts.</li>
+        </ol>
+        <p class="source">Shopify’s own documentation on fulfillment records and tracking numbers is the reference for what a package record can contain: <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment">fulfillment and tracking</a> · <a href="https://shopify.dev/docs/api/admin-graphql/latest/objects/FulfillmentTrackingInfo">FulfillmentTrackingInfo</a>. Shopify also offers buyers self-service tracking, so a reply often only needs to restate the recorded status accurately.</p>
       </section>
-      <section class="section workflow" id="best-fit" aria-labelledby="best-fit-heading">
-        <h2 id="best-fit-heading">When to evaluate Ordio</h2>
-        <div>
-          <p>Try Ordio if your team already has a support inbox and still checks Shopify before writing English tracking replies. An agent pastes the incoming message and enters the order details. They review the draft and send it in the existing inbox.</p>
-          <p class="source">The public demo uses simulated orders. A live pilot starts with one store and a store-approved test connection. Fulfillment and tracking come from the records Shopify makes available for the order. Carrier follow-up stays in the team’s existing workflow.</p>
-        </div>
-      </section>
+
       <section class="section faq" aria-labelledby="faq-heading">
-        <h2 id="faq-heading">Questions from store teams</h2>
-        <details><summary>What is the difference between label created and in transit?</summary><p>A created label means tracking information exists. Treat it as in transit when the available tracking record shows the carrier has the package. If the status is unclear or stale, route the case for an agent to check.</p></details>
-        <details><summary>What if Shopify assigns several tracking links to one fulfillment?</summary><p>When Shopify provides a shared fulfillment status without a confirmed status for each package, Ordio routes the case to an agent. The agent can check the individual tracking records before drafting a reply.</p></details>
-        <details><summary>Does Ordio send an email or change an order?</summary><p>Agents review and send replies from their existing helpdesk. The Shopify connection reads order information. Refunds, replacements, and order changes are handled by the store team.</p></details>
-        <details><summary>What does the free Shopify pilot cover?</summary><p>Start with one store, one support inbox, and English order-status requests. We first review the demo with your team, then verify the connection with a store-approved test setup.</p></details>
+        <h2 id="faq-heading">Questions store teams ask</h2>
+        <details><summary>Is this another helpdesk or an AI agent that answers customers?</summary><p>Neither. It is a single drafting step for a team that already has an inbox. An agent pastes the message, reads the draft, and sends it from the tool they already use.</p></details>
+        <details><summary>What happens when the order number and the customer email do not match?</summary><p>The lookup is refused and an internal handoff note is returned. Order status, item details and tracking links are withheld, so the draft cannot leak an order to someone writing from a different address.</p></details>
+        <details><summary>How are split shipments handled?</summary><p>By package. Each package with its own recorded status is reported separately with its own tracking link. Where the record only offers one shared status, the case goes to an agent instead of being presented as verified.</p></details>
+        <details><summary>What about a parcel marked delivered that never arrived?</summary><p>That becomes an internal handoff. The agent checks the delivery scan and proof of delivery with the carrier, then applies the store’s policy. The draft does not promise a refund or replacement.</p></details>
+        <details><summary>Is the Shopify connection read-only?</summary><p>Yes. It reads orders, fulfillments and tracking information. There is no write path, and no step in the product changes an order.</p></details>
+        <details><summary>What does the free pilot cover?</summary><p>One store, one support inbox, English order-status requests. We first rerun the three simulated cases with your rules, then verify a read-only connection with the store’s approval. Scope and price are agreed in writing before the pilot starts.</p></details>
       </section>
     </article>
     <aside class="pilot" id="pilot" aria-labelledby="pilot-heading">
-      <h2 id="pilot-heading">Try it with one Shopify store</h2>
-      <p>Contact Ordio with your store URL and the tracking questions your team handles most. Share how you found this page so we can track which channels reach store teams.</p>
+      <h2 id="pilot-heading">Try it on one store</h2>
+      <p>Send your store URL and the two or three tracking questions your team answers most often. We will rerun the simulated cases with your rules and show the drafts, the withheld-data case and the handoff before anything touches a real order.</p>
       <a class="button" href="https://x.com/ordiohq">Request a free pilot on X <span aria-hidden="true">↗</span></a>
     </aside>
   </main>
-  <footer class="foot"><div class="wrap"><span>Ordio · Shopify order-status support</span></div></footer>
+  <footer class="foot"><div class="wrap"><span>Ordio · read-only Shopify order-status drafting · simulated data in all examples</span></div></footer>
 </body>
 </html>
