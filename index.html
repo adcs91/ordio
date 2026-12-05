@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Handle “Where Is My Order?” Emails in Shopify | Ordio</title>
-  <meta name="description" content="Handle Shopify WISMO emails with a package-by-package reply template, a delivered-but-not-received handoff checklist, and Ordio demo examples for support teams.">
+  <meta name="description" content="Ordio is a read-only Shopify order-status email drafting tool for one support inbox. See sample split-shipment replies, delivery handoffs, and order-verification rules.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://adcs91.github.io/ordio/">
   <meta property="og:type" content="article">
@@ -21,7 +21,7 @@
     "headline": "How to handle ‘Where is my order?’ emails in Shopify",
     "url": "https://adcs91.github.io/ordio/",
     "mainEntityOfPage": "https://adcs91.github.io/ordio/",
-    "description": "Worked examples of a customer-facing shipment update and a human handoff in Ordio's Shopify order-status demo.",
+    "description": "Ordio is a read-only Shopify order-status email drafting tool for one support inbox. This guide shows a split-shipment draft, a delivery dispute handoff, and an order verification failure.",
     "inLanguage": "en",
     "author": {"@type": "Organization", "name": "Ordio", "sameAs": "https://x.com/ordiohq"},
     "image": "https://adcs91.github.io/ordio/assets/tracking.webp"
@@ -119,7 +119,7 @@
         <div>
           <p class="kicker">For Shopify support teams</p>
           <h1>How to handle <em>“Where is my order?”</em> emails in Shopify</h1>
-          <p class="lede">For Shopify support teams, “Where is my order?” (WISMO) emails usually need a tracking update or an investigation. Verify the order and check each package before drafting an English reply. If tracking says delivered but the buyer reports it missing, send the case to an agent to investigate.</p>
+          <p class="lede"><strong>Ordio is a read-only Shopify order-status email drafting tool for small support teams using one inbox.</strong> It uses verified package status to write an English reply for an agent to review. When tracking says delivered and the buyer reports the package missing, it hands the case to an agent.</p>
           <div class="actions"><a class="button" href="#examples">See the examples <span aria-hidden="true">↓</span></a><a href="#pilot">Request a free pilot</a></div>
         </div>
         <figure class="preview">
@@ -129,7 +129,7 @@
       </header>
       <section class="section" id="examples" aria-labelledby="examples-heading">
         <h2 id="examples-heading">Two emails, two outcomes</h2>
-        <p class="section-lede">These examples use simulated Shopify orders. For routine tracking, Ordio drafts a reply the agent can review. When a delivery dispute needs a decision, it writes an internal handoff note.</p>
+        <p class="section-lede">“Where is my order?” (WISMO) emails typically need a tracking update or a delivery investigation. The examples below use simulated Shopify orders and show Ordio’s actual draft and handoff output.</p>
         <div class="cases">
           <section class="case" id="split-shipment-reply" aria-labelledby="split-heading">
             <p class="outcome">Customer reply draft</p>
@@ -160,9 +160,27 @@
           <p class="source">Shopify also gives buyers self-service tracking via the order status page, shipping emails, and the Shop app. <a href="https://help.shopify.com/en/manual/fulfillment/setup/order-status-page/order-tracking">Shopify’s order-tracking guide</a> · <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/single-fulfillment">Shopify’s fulfillment and tracking guide</a></p>
         </div>
       </section>
+      <section class="section workflow" id="order-verification" aria-labelledby="verification-heading">
+        <h2 id="verification-heading">When the buyer email does not match</h2>
+        <div>
+          <p>In this simulated order check, the agent enters an existing order number with a different buyer email. Ordio returns an internal handoff. It withholds the order status and tracking links.</p>
+          <figure class="source">
+            <figcaption>Handoff shown to the agent</figcaption>
+            <blockquote class="result handoff"><p>Order ownership could not be verified or the order lookup failed. Confirm the order number and buyer email in the helpdesk before sharing any order details.</p></blockquote>
+          </figure>
+        </div>
+      </section>
+      <section class="section workflow" id="best-fit" aria-labelledby="best-fit-heading">
+        <h2 id="best-fit-heading">When to evaluate Ordio</h2>
+        <div>
+          <p>Try Ordio if your team already has a support inbox and still checks Shopify before writing English tracking replies. An agent pastes the incoming message and enters the order details. They review the draft and send it in the existing inbox.</p>
+          <p class="source">The public demo uses simulated orders. A live pilot starts with one store and a store-approved test connection. Fulfillment and tracking come from the records Shopify makes available for the order. Carrier follow-up stays in the team’s existing workflow.</p>
+        </div>
+      </section>
       <section class="section faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Questions from store teams</h2>
         <details><summary>What is the difference between label created and in transit?</summary><p>A created label means tracking information exists. Treat it as in transit when the available tracking record shows the carrier has the package. If the status is unclear or stale, route the case for an agent to check.</p></details>
+        <details><summary>What if Shopify assigns several tracking links to one fulfillment?</summary><p>When Shopify provides a shared fulfillment status without a confirmed status for each package, Ordio routes the case to an agent. The agent can check the individual tracking records before drafting a reply.</p></details>
         <details><summary>Does Ordio send an email or change an order?</summary><p>Agents review and send replies from their existing helpdesk. The Shopify connection reads order information. Refunds, replacements, and order changes are handled by the store team.</p></details>
         <details><summary>What does the free Shopify pilot cover?</summary><p>Start with one store, one support inbox, and English order-status requests. We first review the demo with your team, then verify the connection with a store-approved test setup.</p></details>
       </section>
